@@ -16,3 +16,12 @@
 - 出すのはポートフォリオに載っている作品の行だけ。URL・メールアドレス・鍵らしい言葉を含む行、60 字を超える行、期限（`｜YYYY-MM-DDまで`）を過ぎた行は出さない
 - My海馬を読むには、このリポジトリの Secrets に `KAIBA_TOKEN`（`my-kaiba-ai` の Contents を読むだけの fine-grained token）が要る。無いとき・読めないときは `index.html` に書いてある内容がそのまま出る
 - テスト：`node --test scripts/*.test.mjs`
+
+## 記事（Qiita や note のような投稿ページ）
+
+- `articles/名前.md` を置くと、公開のときに `scripts/build-articles.mjs` が `/articles/名前/` のページと `/articles/` の一覧（新しい順）を作る。リポジトリには HTML を置かない（`_site` にだけ作る）
+- 書き方とひな形は `articles/_template.md`。先頭に `title`・`date`（YYYY-MM-DD）・`summary` が要る。見出し・段落・箇条書き・コード・引用・表・画像・リンクが使える
+- ファイル名は英小文字・数字・ハイフンだけ（URL になる）。`_` で始まるファイルは公開されない（下書き）
+- 公開のたびに sitemap.xml にも記事が足される
+- 手元で見る：`node scripts/build-articles.mjs articles _site && python3 -m http.server 4173 -d _site`
+- テスト：`node --test scripts/*.test.mjs`
