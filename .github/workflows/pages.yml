@@ -26,7 +26,7 @@ jobs:
     env:
       KAIBA_TOKEN: ${{ secrets.KAIBA_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: 「いま」のしくみのテスト
         run: node --test scripts/*.test.mjs
@@ -34,7 +34,7 @@ jobs:
       # My海馬（非公開）からは「いま」のノート 1 つだけを取り出す
       - name: My海馬の「いま」を読む
         if: env.KAIBA_TOKEN != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: mamamaki12/my-kaiba-ai
           token: ${{ secrets.KAIBA_TOKEN }}
