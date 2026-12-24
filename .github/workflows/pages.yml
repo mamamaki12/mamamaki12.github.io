@@ -56,6 +56,10 @@ jobs:
           # 検索エンジン向け（ページの一覧と、その場所の案内）
           cp sitemap.xml robots.txt _site/
 
+      # articles/ の Markdown を記事ページにする（書き方は articles/_template.md）
+      - name: 記事ページを作る
+        run: node scripts/build-articles.mjs articles _site
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
