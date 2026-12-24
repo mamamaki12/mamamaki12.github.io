@@ -59,16 +59,6 @@
     var row = el.querySelector('.marquee-row');
     row.style.animationDuration = row.offsetWidth / 60 + 's'; // 画面の幅が変わっても、1 秒に 60px の速さにそろえる
     row.innerHTML += row.innerHTML; // 2 回分並べて、半分流れたら頭に戻す
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = '止める';
-    b.setAttribute('aria-label', '流れる文字を止める');
-    b.addEventListener('click', function () {
-      var stop = el.classList.toggle('stop');
-      b.textContent = stop ? '流す' : '止める';
-      b.setAttribute('aria-label', stop ? '文字を流す' : '流れる文字を止める');
-    });
-    el.append(b);
     el.classList.add('on');
   }
 

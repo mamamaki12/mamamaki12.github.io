@@ -38,19 +38,17 @@ header>a:first-child{margin-right:auto;white-space:nowrap}
 .big [data-count]{font-size:2.8em;line-height:1}
 
 /* 作品名のマーキー */
-.marquee{position:relative;display:flex;align-items:center;margin:0 calc(50% - 50vw);border:solid #2A2926;border-width:1px 0}
-.marquee-view{flex:1;min-width:0;overflow:hidden}
+.marquee{margin:0 calc(50% - 50vw);border:solid #2A2926;border-width:1px 0}
+.marquee-view{overflow:hidden}
 .marquee-row{display:flex;width:max-content}
 .marquee-row span{padding:20px .45em;font-size:clamp(32px,5vw,72px);font-weight:900;line-height:1.3;letter-spacing:-.03em;white-space:nowrap;color:#77736A}
-.marquee button{flex:none;width:64px;min-height:64px;border:0;background:none;color:#EDEAE3;font:700 14px 'Zen Kaku Gothic New',sans-serif;cursor:pointer}
-.marquee button:hover{color:var(--accent)}
 @keyframes flow{to{transform:translateX(-50%)}}
 
 @media (prefers-reduced-motion:no-preference){
 [data-cat]{transition:translate .25s cubic-bezier(.2,.8,.2,1)}
 [data-cat]::before{transition:opacity .2s}
 .marquee.on .marquee-row{animation:flow 70s linear infinite}
-.marquee.on:not(.stop) .marquee-view:hover .marquee-row,.marquee.stop .marquee-row{animation-play-state:paused}
+.marquee.on:hover .marquee-row{animation-play-state:paused}
 
 /* 見出しのタイピング：元の文字は透明のまま場所を取り、上に重ねた .typed に打っていく */
 h1[data-type]{position:relative}
