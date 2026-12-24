@@ -58,7 +58,12 @@
   function marquee(el) {
     var row = el.querySelector('.marquee-row');
     row.style.animationDuration = row.offsetWidth / 60 + 's'; // 画面の幅が変わっても、1 秒に 60px の速さにそろえる
-    row.innerHTML += row.innerHTML; // 2 回分並べて、半分流れたら頭に戻す
+    var copy = row.cloneNode(true); // 2 回分並べて、半分流れたら頭に戻す
+    copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }); // 2 回目は押せるだけ。Tab と読み上げは 1 回目だけ
+    row.append.apply(row, copy.childNodes);
+    // Tab で選んだ名前まで動かす。離れたら流れる位置に戻す
+    row.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    row.addEventListener('focusout', function () { row.parentNode.scrollLeft = 0; });
     el.classList.add('on');
   }
 
