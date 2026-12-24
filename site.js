@@ -57,6 +57,7 @@
 
   function marquee(el) {
     var row = el.querySelector('.marquee-row');
+    row.style.animationDuration = row.offsetWidth / 60 + 's'; // 画面の幅が変わっても、1 秒に 60px の速さにそろえる
     row.innerHTML += row.innerHTML; // 2 回分並べて、半分流れたら頭に戻す
     var b = document.createElement('button');
     b.type = 'button';
