@@ -49,3 +49,13 @@ test('作品ページの構造化データが読め、作品ページを指し�
     assert.equal(app.mainEntityOfPage, `${SITE}works/${name}/`);
   }
 });
+
+test('全ページが site.css と site.js を読み込み、公開するファイルにも入っている', () => {
+  const copy = readFileSync(join(root, '.github/workflows/pages.yml'), 'utf8').match(/cp -r (.+) _site\//)[1].split(' ');
+  for (const name of ['site.css', 'site.js']) {
+    assert.ok(copy.includes(name), `${name} が公開されない`);
+    for (const page of ['index.html', 'about/index.html', ...works.map((n) => `works/${n}/index.html`)]) {
+      assert.ok(readFileSync(join(root, page), 'utf8').includes(`"/${name}"`), `${page} が ${name} を読み込んでいない`);
+    }
+  }
+});

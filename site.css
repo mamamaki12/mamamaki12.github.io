@@ -1,0 +1,68 @@
+/* 全ページ共通の動き。html の .js は site.js が付ける（JS が動かないときは、最初から全部見える） */
+html{overflow-x:clip}
+html:has(dialog[open]){overflow:hidden}
+
+/* メニュー（右から出るドロワー） */
+.js header nav{display:none!important}
+header>a:first-child{margin-right:auto;white-space:nowrap}
+@media (max-width:360px){header{gap:8px 12px!important}}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:#EDEAE3;font:700 14px 'Zen Kaku Gothic New',sans-serif;cursor:pointer}
+.menu-btn:hover{color:var(--accent)}
+.menu-btn::before{content:"";width:22px;height:6px;border:solid currentColor;border-width:2px 0}
+.drawer{position:fixed;inset:0 0 0 auto;box-sizing:border-box;width:min(420px,86vw);height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow-y:auto;overscroll-behavior:contain;background:#1C1B18;color:#EDEAE3;font-family:'Zen Kaku Gothic New',sans-serif;translate:100% 0;transition:translate .32s cubic-bezier(.2,.8,.2,1),display .32s allow-discrete,overlay .32s allow-discrete}
+.drawer[open]{translate:0 0}
+.drawer::backdrop{background:rgba(0,0,0,.7);opacity:0;transition:opacity .32s,display .32s allow-discrete,overlay .32s allow-discrete}
+.drawer[open]::backdrop{opacity:1}
+@starting-style{.drawer[open]{translate:100% 0}.drawer[open]::backdrop{opacity:0}}
+.drawer-in{box-sizing:border-box;min-height:100%;padding:20px 24px 40px}
+.drawer .menu-btn{display:flex;margin-left:auto}
+.drawer .menu-btn::before{content:"×";width:auto;height:auto;border:0;font-size:24px;line-height:1}
+.drawer ul{list-style:none;margin:24px 0 0;padding:0;border-bottom:1px solid #3A3833}
+.drawer li{border-top:1px solid #3A3833}
+.drawer li a{display:block;padding:16px 0;font-size:clamp(26px,7vw,34px);font-weight:900;line-height:1.3;letter-spacing:-.02em;text-decoration:none}
+.drawer a[aria-current]{color:var(--accent)}
+
+/* 作品のカード：マウスを乗せると浮く */
+[data-cat]{position:relative;isolation:isolate}
+[data-cat]::before{content:"";position:absolute;inset:0 -20px;z-index:-1;border-radius:12px;background:#1C1B18;box-shadow:0 20px 40px #000;opacity:0}
+[data-cat]:focus-visible{translate:0 -8px;z-index:1;border-top-color:transparent!important}
+[data-cat]:focus-visible::before{opacity:1;bottom:-8px}
+@media (hover:hover){
+[data-cat]:hover{translate:0 -8px;z-index:1;border-top-color:transparent!important}
+[data-cat]:hover::before{opacity:1;bottom:-8px}
+}
+
+/* 数字のカウントアップ：桁が増えても文字が動かないように幅を取っておく */
+.big{margin:0;font-size:clamp(22px,2.6vw,34px);font-weight:700;line-height:1.7}
+[data-count]{display:inline-block;text-align:right;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.big [data-count]{font-size:2.8em;line-height:1}
+
+/* 作品名のマーキー */
+.marquee{position:relative;display:flex;align-items:center;margin:0 calc(50% - 50vw);border:solid #2A2926;border-width:1px 0}
+.marquee-view{flex:1;min-width:0;overflow:hidden}
+.marquee-row{display:flex;width:max-content}
+.marquee-row span{padding:20px .45em;font-size:clamp(32px,5vw,72px);font-weight:900;line-height:1.3;letter-spacing:-.03em;white-space:nowrap;color:#77736A}
+.marquee button{flex:none;width:64px;min-height:64px;border:0;background:none;color:#EDEAE3;font:700 14px 'Zen Kaku Gothic New',sans-serif;cursor:pointer}
+.marquee button:hover{color:var(--accent)}
+@keyframes flow{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:no-preference){
+[data-cat]{transition:translate .25s cubic-bezier(.2,.8,.2,1)}
+[data-cat]::before{transition:opacity .2s}
+.marquee.on .marquee-row{animation:flow 70s linear infinite}
+.marquee.on:not(.stop) .marquee-view:hover .marquee-row,.marquee.stop .marquee-row{animation-play-state:paused}
+
+/* 見出しのタイピング：元の文字は透明のまま場所を取り、上に重ねた .typed に打っていく */
+h1[data-type]{position:relative}
+.js h1[data-type]:not(.done){color:transparent}
+.typed{position:absolute;inset:0;white-space:pre-wrap;color:#EDEAE3}
+.typed u{text-decoration:underline .05em;text-underline-offset:.08em}
+.typed i{position:relative}
+.typed i::after{content:"";position:absolute;left:.08em;top:.28em;width:.06em;height:.95em;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* スクロールで現れるまでの状態 */
+.wait{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.drawer,.drawer::backdrop{transition:none}}
+@media print{.wait{opacity:1}}

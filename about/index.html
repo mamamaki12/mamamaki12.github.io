@@ -25,6 +25,8 @@ a{color:#EDEAE3}a:hover{color:var(--accent)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -96,7 +98,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <section style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px 64px; padding: 40px 0 96px">
 <div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.3em; color: var(--accent)">まきうら しんご</p>
-<h1 style="margin: 0; font-size: clamp(48px, 9vw, 150px); font-weight: 900; line-height: 1; letter-spacing: -0.02em; white-space: nowrap">牧浦 慎悟</h1>
+<h1 data-type="まきうら>牧浦| |しんご>慎悟" style="margin: 0; font-size: clamp(48px, 9vw, 150px); font-weight: 900; line-height: 1; letter-spacing: -0.02em; white-space: nowrap">牧浦 慎悟</h1>
 <p style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-size: clamp(18px, 2vw, 26px); font-weight: 700; letter-spacing: 0.02em; color: #9A968D">Shingo Makiura</p>
 </div>
 <figure style="flex: 2 1 340px; min-width: 0; max-width: 460px; margin: 0">
@@ -145,7 +147,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </li>
 <li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 48px; padding: 32px 0; border-top: 1px solid #2A2926">
 <span style="flex: 0 0 280px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-size: clamp(40px, 5.6vw, 80px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: #EDEAE3">2026.10</span>
-<span style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: clamp(20px, 2vw, 26px)">1 か月で 10 個のアプリを公開</strong><span style="font-size: 15px; color: #C9C5BC">一休建築士、てもとフォト、鹿大じかんわり、TechFeed、記憶地図 など</span></span>
+<span style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: clamp(20px, 2vw, 26px)">1 か月で <span data-count="10">10</span> 個のアプリを公開</strong><span style="font-size: 15px; color: #C9C5BC">一休建築士、てもとフォト、鹿大じかんわり、TechFeed、記憶地図 など</span></span>
 </li>
 <li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 48px; padding: 32px 0; border-top: 1px solid #2A2926">
 <span style="flex: 0 0 280px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-size: clamp(40px, 5.6vw, 80px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--accent)">2026.11</span>
@@ -153,6 +155,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </li>
 </ol>
 </section>
+
+<div class="marquee" style="margin-bottom: 120px">
+<div class="marquee-view" aria-hidden="true"><div class="marquee-row"><span>一休建築士</span><span>ぱしゃめし</span><span>てもとフォト</span><span>鹿大じかんわり</span><span>よりみち鹿児島</span><span>TechFeed</span><span>記憶地図</span><span>学祭レジ</span><span>洋服選びからの解放</span><span>REEL ROOM</span><span>ひらめき工房</span></div></div>
+</div>
 
 <a href="mailto:k3064562@kadai.jp" style="display: block; padding: 32px 0 0; border-top: 1px solid #EDEAE3; text-decoration: none">
 <span style="display: block; font-size: 14px; color: #9A968D">お気軽にどうぞ</span>
